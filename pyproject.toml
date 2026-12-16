@@ -1,0 +1,56 @@
+# Корневой проект: uv workspace, общие настройки ruff и mypy, dev-зависимости.
+[project]
+name = "ru-testdata-monorepo"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "mypy>=1.13",
+  "pre-commit>=4.0",
+  "pytest>=8.3",
+  "ruff>=0.8",
+  "ru-testdata",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["core"]
+
+[tool.uv.sources]
+ru-testdata = { workspace = true }
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["core/src", "core/tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # isort
+  "B",        # bugbear
+  "UP",       # pyupgrade
+  "SIM",      # simplify
+  "C4",       # comprehensions
+  "RUF",      # ruff-specific
+  "PT",       # pytest style
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+files = ["core/src", "core/tests"]
+mypy_path = "core/src"
+
+[tool.pytest.ini_options]
+testpaths = ["core/tests"]
+addopts = "-ra"

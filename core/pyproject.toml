@@ -1,0 +1,19 @@
+[project]
+name = "ru-testdata"
+version = "0.0.1"
+description = "Генераторы и валидаторы российских тестовых данных: ИНН, СНИЛС, ОГРН, КПП, ОМС, карты, ФИО"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ru_testdata"]
