@@ -1,0 +1,10 @@
+# Экшены в CI закреплены по SHA; Dependabot раз в месяц предлагает обновления одним PR.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

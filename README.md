@@ -31,6 +31,19 @@ uv run pre-commit run --all-files
 ```sh
 uv run ruff check . && uv run ruff format --check .
 uv run mypy
-uv run pytest
+uv run pytest --cov            # тесты Python с покрытием
 pnpm lint && pnpm format:check && pnpm typecheck
+pnpm test:coverage             # Vitest с покрытием
 ```
+
+## CI
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) на каждый PR и пуш в `main`:
+
+- **Линтеры** — `pre-commit run --all-files` (ruff, mypy, eslint, tsc, prettier и базовые хуки);
+- **pytest** на Python 3.12, 3.13 и 3.14, отчёт покрытия pytest-cov;
+- **Vitest** на Node 22, отчёт покрытия v8.
+
+Покрытие видно в сводке прогона (вкладка Summary), полный HTML-отчёт лежит в артефактах
+`coverage-python` и `coverage-js`. Итоговая проверка **CI OK** зелёная, только если прошли все
+остальные; branch protection на `main` требует именно её, так что упавший тест блокирует merge.

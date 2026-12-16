@@ -10,6 +10,7 @@ dev = [
   "mypy>=1.13",
   "pre-commit>=4.0",
   "pytest>=8.3",
+  "pytest-cov>=7.1",
   "ruff>=0.8",
   "ru-testdata",
 ]
@@ -54,3 +55,11 @@ mypy_path = "core/src"
 [tool.pytest.ini_options]
 testpaths = ["core/tests"]
 addopts = "-ra"
+
+[tool.coverage.run]
+source = ["ru_testdata"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true
